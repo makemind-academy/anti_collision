@@ -1,0 +1,23 @@
+{
+  "schemaVersion": "1.0.0",
+  "manifest": {
+    "id": "com.makemind.sample.anti_collision",
+    "name": "Anti Collision",
+    "version": "1.0.1",
+    "schemaVersion": "1.0.0",
+    "type": "application",
+    "entryPoint": "ui.app",
+    "description": "The rail controller itself keeps two cranes on one rail 3.0 m apart: it stops a crane before the gap would close, refuses a move towards the other at that distance, and never starts a stopped crane again by itself.",
+    "provider": "MakeMind",
+    "license": "MIT",
+    "category": "business",
+    "tags": [
+      "sample"
+    ],
+    "publisher": {
+      "name": "makemind.dev",
+      "email": "dev@makemind.dev"
+    }
+  },
+  "compatibility": { "minRuntimeVersion": "0.1.0" }
+}

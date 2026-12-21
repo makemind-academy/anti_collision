@@ -1,0 +1,40 @@
+{
+  "type": "page",
+  "title": "Bay 2 rail",
+  "version": "1.0.0",
+  "state": { "initial": { "d": { "gap": "waiting for the controller", "alert": false, "a": "", "b": "", "never": "", "log": [], "source": "" } } },
+  "onInit": { "type": "resource", "action": "subscribe", "uri": "yard://bay-2/rail", "binding": "d" },
+  "content": {
+    "type": "center",
+    "child": {
+      "type": "linear", "direction": "vertical", "alignment": "center", "spacing": 12,
+      "children": [
+        { "type": "text", "text": "IRONBRIDGE STEEL YARD · BAY 2 · TWO CRANES ON ONE 30 M RAIL",
+          "style": { "fontSize": 13, "color": "#64748b", "letterSpacing": 2.0 } },
+        { "type": "text", "text": "{{d.gap}}",
+          "style": { "fontSize": 30, "fontWeight": "bold", "color": "{{d.alert ? theme.color.error : theme.color.primary}}" } },
+        { "type": "text", "text": "{{d.a}}", "style": { "fontSize": 18, "color": "#334155" } },
+        { "type": "text", "text": "{{d.b}}", "style": { "fontSize": 18, "color": "#334155" } },
+        { "type": "text", "text": "{{d.never}}", "style": { "fontSize": 14, "color": "#475569" } },
+        { "type": "linear", "direction": "horizontal", "spacing": 10, "children": [
+          { "type": "button", "label": "Crane A right",
+            "onTap": { "type": "tool", "tool": "ac.move", "params": { "crane": "a", "to": "right" } } },
+          { "type": "button", "label": "Crane A left",
+            "onTap": { "type": "tool", "tool": "ac.move", "params": { "crane": "a", "to": "left" } } },
+          { "type": "button", "label": "Crane B left",
+            "onTap": { "type": "tool", "tool": "ac.move", "params": { "crane": "b", "to": "left" } } },
+          { "type": "button", "label": "Crane B right",
+            "onTap": { "type": "tool", "tool": "ac.move", "params": { "crane": "b", "to": "right" } } },
+          { "type": "button", "label": "Stop crane B",
+            "onTap": { "type": "tool", "tool": "ac.move", "params": { "crane": "b", "to": "stop" } } }
+        ] },
+        { "type": "box", "width": 720,
+          "child": { "type": "list", "items": "{{d.log}}", "shrinkWrap": true, "spacing": 4,
+            "itemTemplate": { "type": "text", "text": "{{item.line}}", "style": { "fontSize": 14, "color": "#475569" } } } },
+        { "type": "text", "text": "The controller stops a crane before the gap goes under 3.0 m · a stopped crane never starts by itself",
+          "style": { "fontSize": 13, "color": "#64748b" } },
+        { "type": "text", "text": "{{d.source}}", "style": { "fontSize": 13, "color": "#64748b" } }
+      ]
+    }
+  }
+}

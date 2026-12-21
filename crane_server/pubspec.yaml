@@ -1,0 +1,13 @@
+name: crane_server
+description: "The rail controller itself keeps two cranes on one rail 3.0 m apart: it stops a crane before the gap would close, refuses a move towards the other at that distance, and never starts a stopped crane again by itself."
+version: 1.0.0
+publish_to: 'none'
+
+environment:
+  sdk: '>=3.0.0 <4.0.0'
+
+dependencies:
+  mcp_server: ^3.0.0
+
+dev_dependencies:
+  lints: ^3.0.0
